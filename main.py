@@ -65,12 +65,28 @@ def write_entry(line: str) -> str:
     return path
 
 
+def verdict(remaining_rupiah: int = 43_000) -> str:
+    """The wallet's own ruling on the day after.
+
+    Under fifty thousand rupiah the wallet stops being a store of
+    value and becomes evidence: every remaining note is already
+    spoken for by parking, fuel, or one last convenience-store stop
+    it will pretend was essential.
+    """
+    if remaining_rupiah >= 500_000:
+        return "masih bisa traktir, hati-hati"
+    if remaining_rupiah >= 50_000:
+        return "mode hemat sampai gajian berikutnya"
+    return "bukan dompet lagi, ini bukti kejadian"
+
+
 def main() -> None:
     line = validate(LINE)
     path = write_entry(line)
     print(f"{line} ({len(line)} chars) -> {path}")
     for item, note in ledger():
         print(f"  {item}: {note}")
+    print("vonis dompet:", verdict())
 
 
 if __name__ == "__main__":
